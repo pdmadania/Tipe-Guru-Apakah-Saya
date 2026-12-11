@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f0df">
+  <title>Kuis: Tipe Guru Saya</title>
+  <style>
+    :root{--bg:#f7f0df;--card:#fff;--ink:#263044;--mute:#667085;--line:#e4dcc6;--blue:#cfe3f8;--butter:#fbeab3}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.45}
+    .wrap{width:min(720px,100%);margin:auto;padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+    .brand{text-align:center;color:var(--ink);font-weight:800;letter-spacing:.02em;margin:4px 0 14px;font-size:14px;text-transform:uppercase}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 7px 24px rgba(43,49,64,.07)}
+    h1{font-size:29px;line-height:1.15;margin:0 0 10px}
+    h2{font-size:23px;line-height:1.25;margin:0 0 14px}
+    p{margin:8px 0 14px}.sub{color:var(--mute)}
+    .tag{display:inline-block;background:var(--butter);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;margin-bottom:12px}
+    button{font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .primary,.share,.again{border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:18px;background:var(--blue)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .opt{display:block;width:100%;text-align:left;background:#fdfbf5;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin:9px 0;font-size:17px;touch-action:manipulation}
+    .opt:active{transform:scale(.995);border-color:#7aa7dc}
+    .bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+    .bar i{display:block;height:100%;background:#7aa7dc;width:0;transition:width .25s}
+    .quote{background:var(--bg);border-radius:12px;padding:11px 13px;margin:10px 0;font-style:italic}
+    .result{background:var(--butter);border-radius:16px;padding:15px;margin:12px 0}
+    .row{display:grid;grid-template-columns:125px 1fr 24px;align-items:center;gap:8px;margin:7px 0;font-size:15px}
+    .track{height:15px;background:var(--line);border-radius:99px;overflow:hidden}
+    .track i{display:block;height:100%;background:#7aa7dc;border-radius:99px}
+    small{display:block;color:var(--mute);margin-top:18px;font-size:13px}
+    @media(max-width:460px){body{font-size:17px}.wrap{padding-left:10px;padding-right:10px}.card{padding:18px 14px;border-radius:18px}h1{font-size:25px}h2{font-size:20px}.opt{font-size:16px}.row{grid-template-columns:98px 1fr 22px}.row b{font-size:14px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">Yayasan Pendidikan Madania Indonesia</div>
+  <div class="card" id="app"></div>
+</main>
+<script>
+var POS={
+ p:{n:"Penghukum",d:"Anda tegas dan ingin kelas cepat tertib. Anda cenderung menegur keras atau memberi hukuman agar murid jera.",k:"Kamu lagi! Keluar sekarang!",s:"Murid mungkin patuh karena takut, tetapi belajar menghindari ketahuan. Tarik napas dulu, lalu tanyakan: Apa yang terjadi?"},
+ g:{n:"Pembuat Merasa Bersalah",d:"Anda peduli dan berharap murid tersentuh. Anda sering menyampaikan rasa kecewa agar murid merasa bersalah.",k:"Ibu sudah capek-capek mengajar, kamu malah begini.",s:"Rasa bersalah membuat murid merasa buruk tentang dirinya. Coba: Kelas kita meyakini saling menghargai. Menurutmu, apa yang bisa diperbaiki?"},
+ t:{n:"Teman",d:"Anda hangat, dekat dengan murid, dan tidak suka konflik. Anda lebih sering membujuk daripada menegur.",k:"Tolong dong, nanti Ibu sedih kalau kamu tidak mau.",s:"Kedekatan adalah aset besar. Tambahkan keyakinan kelas: Kita sepakat bertanggung jawab. Apa rencanamu?"},
+ m:{n:"Pemantau",d:"Anda jelas soal aturan dan konsekuensi. Anda mengawasi dan mengingatkan murid pada kesepakatan.",k:"Apa aturan kita? Apa konsekuensinya?",s:"Posisi ini penting saat garis batas dilanggar. Tambahkan: Kamu ingin menjadi orang seperti apa?"},
+ j:{n:"Manajer",d:"Anda mengajak murid bertanggung jawab atas perilakunya. Anda tenang, bertanya, dan fokus pada solusi.",k:"Kamu ingin kelas ini seperti apa? Apa yang bisa kamu lakukan untuk memperbaikinya?",s:"Pertahankan! Jika keselamatan terancam atau murid belum siap, Anda boleh berpindah sementara ke Pemantau."}
+};
+var Q=[
+ ["Seorang murid terlambat masuk kelas untuk ketiga kalinya minggu ini. Anda berkata…",{p:"Kamu lagi! Berdiri di luar sampai pelajaran selesai.",g:"Ibu kecewa sekali. Sudah berkali-kali diingatkan, kamu tidak peduli.",t:"Ayo dong, jangan telat lagi ya. Nanti Ibu repot.",m:"Apa aturan kita soal jam masuk? Ibu catat dulu, nanti kita bahas konsekuensinya.",j:"Apa yang membuatmu terlambat? Apa rencanamu supaya bisa tepat waktu?"}],
+ ["Dua murid berebut spidol dan satu menangis. Anda…",{p:"Mengambil spidol dan menyuruh keduanya duduk diam.",g:"Berkata, \"Kalian bikin Ibu sedih, masa berebut begini.\"",t:"Membujuk, \"Sudah ya, gantian, Ibu belikan lagi nanti.\"",m:"Mengingatkan aturan berbagi dan mencatat pelanggar.",j:"Menenangkan keduanya, lalu bertanya, \"Apa yang kalian butuhkan?\""}],
+ ["Anda mendapati seorang murid menyontek saat ulangan. Anda…",{p:"Merobek kertasnya di depan kelas dan memberi nilai nol.",g:"Berkata, \"Bapak percaya padamu, tapi kamu mengecewakan Bapak.\"",t:"Menegur halus, \"Jangan diulang ya, Bapak tidak mau masalah.\"",m:"Menyebut aturan ujian dan menerapkan konsekuensi.",j:"Bicara berdua: \"Apa yang terjadi? Apa yang bisa kamu lakukan?\""}],
+ ["Kelas ribut saat Anda menerangkan. Anda…",{p:"Menggebrak meja dan membentak, \"Diam semua!\"",g:"Berkata, \"Ibu kecewa. Percuma Ibu menerangkan jika tidak ada yang mendengar.\"",t:"Berkata ramah, \"Anak-anak, tolong tenang ya, Ibu mohon.\"",m:"Menunjuk poster aturan dan mencatat murid yang ribut.",j:"Berhenti sejenak, lalu bertanya, \"Apa yang perlu kita ubah?\""}],
+ ["Seorang murid melipat tangan dan menolak mengerjakan tugas. Anda…",{p:"Kerjakan sekarang atau nilaimu Ibu kurangi!",g:"Kalau kamu begini terus, orang tuamu pasti sedih.",t:"Kerjakan ya, sayang. Sedikit saja, demi Ibu.",m:"Ini tugas wajib. Jika tidak selesai, ada konsekuensinya.",j:"Ibu lihat kamu belum mau mulai. Apa yang kamu butuhkan?"}],
+ ["Seorang murid mengejek nama teman. Anda…",{p:"Menghukum murid itu dengan membersihkan toilet.",g:"Berkata, \"Kamu tega menyakiti temanmu. Bayangkan jika itu kamu.\"",t:"Berkata, \"Kita kan berteman, jangan saling ejek ya.\"",m:"Mengingatkan aturan dilarang mengejek dan memberi konsekuensi.",j:"Apa yang bisa kamu lakukan agar temanmu merasa lebih baik?"}],
+ ["Seorang murid lagi-lagi lupa mengumpulkan PR. Anda…",{p:"Memarahinya di depan teman-temannya.",g:"Menghela napas, \"Ibu sudah berusaha, kok kamu tidak menghargai.\"",t:"Berkata, \"Tidak apa-apa, besok ya. Jangan bilang yang lain.\"",m:"Memeriksa catatan PR dan menerapkan aturan.",j:"Apa yang membuat PR sulit dikerjakan? Apa rencanamu?"}],
+ ["Seorang murid mendorong temannya di antrean sampai jatuh. Anda…",{p:"Menskorsnya dari istirahat sebagai pelajaran.",g:"Lihat, temanmu menangis. Kamu senang membuatnya begitu?",t:"Merangkul, \"Kamu anak baik, jangan diulang ya.\"",m:"Mencatat kejadian dan menjelaskan konsekuensinya.",j:"Cerita dari sisimu. Kamu ingin menjadi orang seperti apa?"}],
+ ["Setelah masalah selesai, hasil paling Anda harapkan dari murid adalah…",{p:"Murid takut mengulanginya.",g:"Murid merasa bersalah dan menyesal.",t:"Murid tetap menyukai saya.",m:"Murid patuh pada aturan.",j:"Murid memahami nilainya dan memperbaiki sendiri."}],
+ ["Rekan guru bertanya prinsip Anda mengelola kelas. Jawaban Anda…",{p:"Murid harus tahu siapa yang berkuasa di kelas.",g:"Murid harus tahu perasaan gurunya.",t:"Yang penting hubungan baik dengan murid.",m:"Aturan harus jelas dan ditegakkan.",j:"Murid belajar bertanggung jawab saat diajak berpikir."}]
+];
+var app=document.getElementById("app"),cur=0,sc={p:0,g:0,t:0,m:0,j:0};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function home(){cur=0;sc={p:0,g:0,t:0,m:0,j:0};app.innerHTML='<span class="tag">Kuis Restitusi</span><h1>Tipe Guru Saya</h1><p class="sub">Jawab 10 situasi kelas dengan jujur. Pilih yang paling sering Anda lakukan, bukan yang paling ideal.</p><button class="primary" id="go">Mulai Kuis</button><small>Berdasarkan lima posisi kontrol guru dari Diane Gossen.</small>';document.getElementById("go").onclick=ask}
+function ask(){var q=Q[cur],keys=shuffle(Object.keys(q[1])),h='<div class="bar"><i style="width:'+((cur/Q.length)*100)+'%"></i></div><span class="tag">Pertanyaan '+(cur+1)+' dari '+Q.length+'</span><h2>'+q[0]+'</h2>';keys.forEach(function(k){h+='<button class="opt" data-k="'+k+'">'+q[1][k]+'</button>'});app.innerHTML=h;Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){sc[b.dataset.k]++;cur++;cur<Q.length?ask():show()}})}
+function show(){var mx=Math.max.apply(null,Object.keys(sc).map(function(k){return sc[k]})),top=Object.keys(sc).filter(function(k){return sc[k]==mx}),h='<div class="bar"><i style="width:100%"></i></div><span class="tag">Hasil Anda</span><h1>'+top.map(function(k){return POS[k].n}).join(" + ")+'</h1>';top.forEach(function(k){var p=POS[k];h+='<p>'+p.d+'</p><div class="quote">Contoh kalimat: '+p.k+'</div><div class="result"><b>Saran:</b> '+p.s+'</div>'});h+='<h2>Peta jawaban Anda</h2>';Object.keys(POS).forEach(function(k){h+='<div class="row"><b>'+POS[k].n+'</b><span class="track"><i style="width:'+(sc[k]/Q.length*100)+'%"></i></span><span>'+sc[k]+'</span></div>'});h+='<p class="sub">Tujuannya bukan menilai baik atau buruk. Hampir semua guru memakai beberapa posisi sesuai situasi.</p><div class="actions"><button class="share" id="share">Bagikan Kuis</button><button class="again" id="re">Main Lagi</button></div>';app.innerHTML=h;document.getElementById("re").onclick=home;document.getElementById("share").onclick=share}
+function share(){var text="Coba Kuis: Tipe Guru Saya";if(navigator.share){navigator.share({title:"Tipe Guru Saya",text:text,url:location.href}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);document.getElementById("share").textContent="Tautan Disalin"}else{prompt("Salin tautan kuis:",location.href)}}
+home();
+</script>
+</body>
+</html>
